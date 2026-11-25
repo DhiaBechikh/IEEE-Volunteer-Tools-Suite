@@ -1,0 +1,17 @@
+{
+  "name": "ieee-vts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IEEE VTS (Volunteer Tools Suite) - Decoupled tools for organizing conferences, hackathons, and technical summits.",
+  "license": "MIT",
+  "scripts": {
+    "test": "npm --prefix jury-scoring-system test",
+    "test:jury": "npm --prefix jury-scoring-system test",
+    "test:command-center": "npm --prefix event-command-center test",
+    "build:frontend": "npm --prefix event-command-center/frontend run build",
+    "start:api": "npm --prefix event-command-center start",
+    "start:web": "npm --prefix event-command-center/frontend run dev",
+    "start:email": "npm --prefix email-template start",
+    "start:jury": "npm --prefix jury-scoring-system start"
+  }
+}

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Professional jury scoring system for event competitions">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <title>Jury Scoring System - Event Evaluation Console</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="./assets/images/logo.svg">
+    <link rel="apple-touch-icon" href="./assets/images/logo.svg">
+    
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://www.gstatic.com">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    
+    <!-- Event Configuration (Load First!) -->
+    <script src="event-config.js"></script>
+    
+    <style>
+        /* Page Loading Indicator - Premium Design */
+        #pageLoader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 50%, #1a1a2e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.6s;
+        }
+        
+        #pageLoader::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(102, 126, 234, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 70% 80%, rgba(118, 75, 162, 0.12) 0%, transparent 40%);
+            animation: aurora 15s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes aurora {
+            0%, 100% { transform: rotate(0deg) scale(1); opacity: 0.8; }
+            50% { transform: rotate(180deg) scale(1.1); opacity: 1; }
+        }
+        
+        #pageLoader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        
+        .loader-content {
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 0.8s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+            margin: 0 auto 30px;
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loader-text {
+            font-size: 1.75em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #fff 0%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .loader-subtext {
+            font-size: 1em;
+            opacity: 0.7;
+            font-weight: 400;
+        }
+        
+        .loader-progress {
+            width: 200px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin: 25px auto 0;
+            overflow: hidden;
+        }
+        
+        .loader-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
+            background-size: 200% 100%;
+            border-radius: 3px;
+            animation: loading-progress 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes loading-progress {
+            0% { background-position: 200% 0; width: 30%; margin-left: 0; }
+            50% { width: 60%; }
+            100% { background-position: -200% 0; width: 30%; margin-left: 70%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top banner linking to Multi-Event Management Portal -->
+    <div style="background: #0f172a; color: #94a3b8; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; font-family: 'Inter', sans-serif; font-size: 12.5px; border-bottom: 1px solid #1e293b;">
+        <span>IEEE VTS (Volunteer Tools Suite) — Single-Event Evaluation Console</span>
+        <a href="index.html" style="color: #38bdf8; text-decoration: none; font-weight: 500;">
+            ⚙️ Switch to Multi-Event Portal →
+        </a>
+    </div>
+
+    <!-- Page Loader -->
+    <div id="pageLoader" role="progressbar" aria-label="Loading application">
+        <div class="loader-content">
+            <div class="loader-spinner" aria-hidden="true"></div>
+            <div class="loader-text">Jury Scoring System</div>
+            <div class="loader-subtext">Initializing your experience...</div>
+            <div class="loader-progress">
+                <div class="loader-progress-bar"></div>
+            </div>
+        </div>
+    </div>
+    <!-- Judge Selection Screen (Initial Login) -->
+    <div id="judgeLoginScreen" class="judge-login-screen" role="main" aria-label="Judge selection">
+        <div class="login-card">
+            <h1 id="loginTitle">🏆 Loading...</h1>
+            <p class="login-subtitle" id="loginSubtitle">Please wait while we prepare your experience...</p>
+            
+            <!-- Judge cards will be generated dynamically from config.js -->
+            <div class="judge-grid" id="judgeGridContainer" role="group" aria-label="Select your judge profile"></div>
+            
+            <p class="login-notice" style="margin-top: 35px; color: #718096; font-size: 0.95em; line-height: 1.6;">
+                ⚠️ <strong>Important:</strong> Once selected, you cannot change your identity during this session.<br>
+                <span style="font-size: 0.85em; opacity: 0.8;">Your session will be saved automatically. All scores sync in real-time.</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Application (Hidden Until Judge Logs In) -->
+    <div id="mainApp" class="container hidden" role="main">
+        <header>
+            <h1 id="appTitle">🏆 Loading...</h1>
+            <p class="subtitle" id="appSubtitle">Loading...</p>
+            <div class="judge-info-bar" role="toolbar" aria-label="Judge controls">
+                <span id="currentJudgeDisplay" style="display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 1.2em;" aria-hidden="true">👤</span>
+                    Logged in as: <strong>Judge</strong>
+                </span>
+                <div class="toolbar-actions" style="display: flex; gap: 10px; align-items: center;">
+                    <span id="connectionIndicator" class="connection-indicator online" title="Connected" aria-label="Connection status: Online">
+                        <span class="connection-dot"></span>
+                        <span class="connection-text">Online</span>
+                    </span>
+                    <button id="chatToggleSidebar" class="btn btn-chat" onclick="toggleChatSidebar()" aria-label="Open chat" aria-expanded="false">
+                        💬 Chat
+                        <span id="chatNotificationBadge" class="notification-badge hidden" aria-live="polite">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Messenger-Style Chat Sidebar -->
+        <div id="chatSidebar" class="chat-sidebar hidden" role="complementary" aria-label="Judge chat">
+            <div class="chat-sidebar-header">
+                <h3>💬 Judge Chat</h3>
+                <button class="close-chat-sidebar" onclick="toggleChatSidebar()" aria-label="Close chat">✖</button>
+            </div>
+            <div class="chat-sidebar-messages" id="chatSidebarMessages" role="log" aria-live="polite" aria-label="Chat messages">
+                <p class="empty-state">No messages yet. Start the conversation!</p>
+            </div>
+            <div class="chat-sidebar-input">
+                <input type="text" id="chatSidebarInput" class="chat-input" placeholder="Type a message..." aria-label="Chat message input" maxlength="500" />
+                <button class="btn-send" onclick="sendChatMessageSidebar()" aria-label="Send message">
+                    <span aria-hidden="true">➤</span>
+                </button>
+            </div>
+        </div>
+
+        <main>
+            <!-- Team Entry Section -->
+            <section id="entrySection" class="section" aria-label="Score teams">
+                <div class="section-header">
+                    <h2>📊 Score Teams</h2>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button id="viewWeightsBtn" class="btn btn-info" aria-label="View scoring weight details">📋 View Scoring Weights</button>
+                    </div>
+                </div>
+
+                <!-- Team Selection & Scoring Form -->
+                <div id="teamForm" class="team-form">
+                    <h3 id="formTitle">🎯 Score Team</h3>
+                    <input type="hidden" id="editingTeamSlot" value="">
+                    
+                    <div class="form-group">
+                        <label for="teamSlotSelect">Select Team to Score <span class="required" aria-label="required">*</span></label>
+                        <select id="teamSlotSelect" class="team-select" onchange="selectTeamToScore()" aria-required="true">
+                            <option value="">-- Select Team --</option>
+                            <!-- Teams will be generated dynamically from config.js -->
+                        </select>
+                        <p class="form-hint" style="font-size: 0.88em; color: #718096; margin-top: 8px; line-height: 1.5;">
+                            💡 <strong>Tip:</strong> You can edit previously scored teams by selecting them again
+                        </p>
+                    </div>
+
+                    <!-- Criteria cards will be generated dynamically from config.js -->
+                    <div class="criteria-grid" id="criteriaContainer" role="group" aria-label="Scoring criteria"></div>
+
+                    <div class="form-actions">
+                        <button id="saveTeamBtn" class="btn btn-success" aria-label="Save team score">💾 Save Team Score</button>
+                        <button id="cancelBtn" class="btn btn-secondary" aria-label="Clear form and reset">✖ Clear & Reset</button>
+                    </div>
+                    
+                    <div class="auto-save-notice" style="margin-top: 18px; padding: 14px 18px; background: linear-gradient(135deg, #edf2f7 0%, #e2e8f0 100%); border-radius: 10px; font-size: 0.92em; color: #4a5568; border-left: 4px solid #00629B;">
+                        <strong>📝 Auto-Save:</strong> Your scores are automatically saved as drafts while you type. Click "Save Team Score" to finalize and submit.
+                    </div>
+                </div>
+
+                <!-- Scored Teams List -->
+                <div id="teamsList" class="teams-list">
+                    <h3>✅ Your Scored Teams</h3>
+                    <div id="teamsContainer" class="teams-container">
+                        <p class="empty-state">No teams scored yet. Select a team above to begin scoring.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="section" aria-label="Award results">
+                <div class="section-header">
+                    <h2 id="resultsTitle">🏆 Award Results (All Judges Combined)</h2>
+                    <button id="calculateResultsBtn" class="btn btn-primary" aria-label="Calculate and display results">🔄 Calculate Results</button>
+                </div>
+                <p class="results-description" style="color: #718096; font-style: italic; margin-bottom: 25px; line-height: 1.6; font-size: 0.95em;" id="resultsDescription">
+                    📊 Results are calculated by averaging scores from all judges for each team, then applying award-specific weights to determine winners.
+                </p>
+
+                <!-- Award cards will be generated dynamically from config.js -->
+                <div id="resultsContainer" class="results-container hidden" role="region" aria-label="Award results"></div>
+            </section>
+        </main>
+
+        <footer role="contentinfo">
+            <p id="footerText" style="margin: 0; font-weight: 500; letter-spacing: 0.5px;">
+                <!-- Footer text loaded from config -->
+            </p>
+            <p id="footerCopyright" style="margin-top: 8px; font-size: 0.85em; opacity: 0.8;">
+                <!-- Copyright loaded from config -->
+            </p>
+        </footer>
+    </div>
+
+    <!-- Scoring Weights Popup Modal -->
+    <div id="weightsModal" class="modal hidden" role="dialog" aria-labelledby="weightsModalTitle" aria-modal="true">
+        <div class="modal-content">
+            <span class="close-modal" id="closeWeightsModal" role="button" aria-label="Close modal" tabindex="0">&times;</span>
+            <h2 id="weightsModalTitle">📋 Award Scoring Weights Reference</h2>
+            <p style="color: #718096; margin-bottom: 25px; line-height: 1.6; font-size: 0.95em;">
+                These weights are automatically applied when calculating results. This reference helps you understand how each criterion contributes to different awards.
+            </p>
+            
+            <!-- Weight cards will be generated dynamically from config.js -->
+            <div id="weightsContainer"></div>
+
+            <div class="modal-note" style="margin-top: 25px; padding: 18px; background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%); border-radius: 10px; border-left: 4px solid #ffc107;">
+                <strong>⚠️ Important:</strong> Score each criterion independently (0.0 to max) based on team performance. The weights are applied automatically during results calculation.
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Comments Modal -->
+    <div id="commentsModal" class="modal hidden" role="dialog" aria-labelledby="commentsModalTitle" aria-modal="true">
+        <div class="modal-content" style="max-width: 700px;">
+            <span class="close-modal" onclick="closeTeamComments()" role="button" aria-label="Close modal" tabindex="0">&times;</span>
+            <h2 id="commentsModalTitle">💬 Team Comments: <span id="commentsTeamName"></span></h2>
+            <input type="hidden" id="currentCommentTeamSlot" value="">
+            
+            <div class="comments-section">
+                <div id="commentsContainer" class="comments-container" role="log" aria-live="polite">
+                    <p class="empty-state">Loading comments...</p>
+                </div>
+                
+                <div class="comment-input-section">
+                    <textarea id="commentInput" class="comment-textarea" placeholder="Add your comment or notes about this team..." rows="3" maxlength="1000" aria-label="Comment input"></textarea>
+                    <button class="btn btn-primary" onclick="submitTeamComment()" style="width: 100%; margin-top: 10px;">
+                        💬 Post Comment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal hidden" role="alertdialog" aria-labelledby="confirmModalTitle" aria-modal="true">
+        <div class="modal-content" style="max-width: 450px; text-align: center;">
+            <h2 id="confirmModalTitle">⚠️ Confirm Action</h2>
+            <p id="confirmModalMessage" style="color: #4a5568; margin: 20px 0; font-size: 1.1em;"></p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <button id="confirmModalCancel" class="btn btn-secondary">Cancel</button>
+                <button id="confirmModalConfirm" class="btn btn-danger">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Help Modal -->
+    <div id="shortcutsModal" class="modal hidden" role="dialog" aria-labelledby="shortcutsModalTitle" aria-modal="true">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="close-modal" onclick="document.getElementById('shortcutsModal').classList.add('hidden')" role="button" aria-label="Close modal" tabindex="0">&times;</span>
+            <h2 id="shortcutsModalTitle">⌨️ Keyboard Shortcuts</h2>
+            <div class="shortcuts-list" style="margin-top: 20px;">
+                <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>S</kbd> <span>Save Team Score</span></div>
+                <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>R</kbd> <span>Calculate Results</span></div>
+                <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>D</kbd> <span>Toggle Dark Mode</span></div>
+                <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>E</kbd> <span>Export Results</span></div>
+                <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>P</kbd> <span>Show Progress</span></div>
+                <div class="shortcut-item"><kbd>?</kbd> <span>Show This Help</span></div>
+                <div class="shortcut-item"><kbd>Esc</kbd> <span>Close Modals</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <script>
+        // Hide page loader when everything is ready
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('pageLoader');
+                if (loader) {
+                    loader.classList.add('hidden');
+                    setTimeout(() => loader.remove(), 600);
+                }
+            }, 800);
+        });
+        
+        // Warn before leaving with unsaved changes
+        let hasUnsavedChanges = false;
+        window.addEventListener('beforeunload', (e) => {
+            if (hasUnsavedChanges) {
+                e.preventDefault();
+                e.returnValue = 'You have unsaved changes. Are you sure you want to leave?';
+                return e.returnValue;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "rules": {
+    "judges": {
+      ".read": true,
+      ".write": true,
+      "$judgeId": {
+        "teams": {
+          "$teamSlot": {
+            ".validate": "newData.hasChildren(['teamSlot', 'scores', 'judge', 'timestamp']) && newData.child('scores').isString() == false"
+          }
+        }
+      }
+    },
+    "comments": {
+      ".read": true,
+      ".write": true,
+      "$teamSlot": {
+        "$commentId": {
+          ".validate": "newData.hasChildren(['text', 'judgeId', 'timestamp'])"
+        }
+      }
+    },
+    "chat": {
+      "messages": {
+        ".read": true,
+        ".write": true,
+        "$messageId": {
+          ".validate": "newData.hasChildren(['message', 'judgeId', 'timestamp'])"
+        }
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": true,
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "events": {
+      ".read": true,
+      ".write": "auth != null"
+    }
+  }
+}

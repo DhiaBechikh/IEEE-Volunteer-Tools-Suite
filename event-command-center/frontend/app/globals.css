@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: #050505;
+  color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1F2937; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #374151; }
+::selection { background: rgba(0, 171, 252, 0.35); }
+
+input, select, textarea, button { font: inherit; }
+
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: none;
+  border-color: rgba(0, 171, 252, 0.6) !important;
+  box-shadow: 0 0 0 3px rgba(0, 171, 252, 0.12);
+}
+
+button:focus-visible {
+  outline: 2px solid rgba(0, 171, 252, 0.6);
+  outline-offset: 2px;
+}
+
+@keyframes syncPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}

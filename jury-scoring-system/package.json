@@ -1,0 +1,19 @@
+{
+  "name": "jury-scoring-system",
+  "version": "1.0.0",
+  "description": "Professional jury scoring system for event competitions",
+  "main": "serve.js",
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node tests/scoring.test.js"
+  },
+  "keywords": [
+    "scoring",
+    "jury",
+    "evaluation",
+    "hackathon",
+    "awards"
+  ],
+  "author": "Open Source Community",
+  "license": "MIT"
+}

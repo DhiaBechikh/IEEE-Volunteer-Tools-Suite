@@ -1,0 +1,12 @@
+{
+  "name": "email-template-editor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-contained visual editor for event email templates. Edit text fields, swap sponsor logos and header backgrounds, and copy clean merged HTML directly into your mailing provider.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

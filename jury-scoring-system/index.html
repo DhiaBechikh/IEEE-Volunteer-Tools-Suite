@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generic event judging and scoring platform">
+    <meta name="theme-color" content="#00629B">
+    <title>Judging Platform</title>
+
+    <link rel="icon" type="image/svg+xml" href="./assets/images/logo.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Firebase compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+
+    <!-- Default branding/theme fallbacks (data lives in Firebase) -->
+    <script src="event-config.js"></script>
+</head>
+<body>
+    <!-- Top bar (visible only when signed in) -->
+    <header id="topBar" class="topbar hidden" role="banner"></header>
+
+    <!-- Switcher banner for judges needing the active scoring console -->
+    <aside style="background: linear-gradient(90deg, #004876, #00629B); color: #fff; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; font-family: 'Inter', sans-serif; font-size: 13.5px; border-bottom: 1px solid rgba(255,255,255,0.15); box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <div>
+            <strong>🏆 Single-Event Console</strong>: Evaluating presentations for the current event?
+        </div>
+        <a href="index-legacy.html" style="background: #6CC24A; color: #fff; padding: 6px 14px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 12.5px; box-shadow: 0 1px 3px rgba(0,0,0,0.2);">
+            Launch Scoring Console →
+        </a>
+    </aside>
+
+    <!-- App mount point -->
+    <main id="app" role="main">
+        <div class="boot-loader">
+            <div class="boot-spinner"></div>
+            <p>Loading…</p>
+        </div>
+    </main>
+
+    <!-- Toast container is created on demand by Shared.toast() -->
+
+    <!-- Modules (order matters: deps first) -->
+    <script src="js/firebase.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/audit.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/views/login.js"></script>
+    <script src="js/views/home.js"></script>
+    <script src="js/views/admin.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Legacy app available at /index-legacy.html for rollback -->
+</body>
+</html>

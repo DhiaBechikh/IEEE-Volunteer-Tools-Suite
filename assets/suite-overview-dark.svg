@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 264" fill="none" role="img" aria-label="IEEE VTS (Volunteer Tools Suite) Overview: Email Studio, Command Center, Jury Scoring">
+  <!-- Card 1: Email Studio -->
+  <rect x="12" y="12" width="280" height="240" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="32" y="32" width="96" height="22" rx="6" fill="#0C2D48"/>
+  <text x="80" y="47" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#38BDF8">01 · OUTREACH</text>
+  <text x="32" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#F0F6FC">Email Studio</text>
+  <text x="32" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#7D8590">email-template/</text>
+  <line x1="32" y1="116" x2="272" y2="116" stroke="#21262D" stroke-width="1.2"/>
+
+  <circle cx="37" cy="140" r="2.8" fill="#38BDF8"/>
+  <text x="48" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#C9D1D9">7 EN/FR outreach templates</text>
+  <circle cx="37" cy="166" r="2.8" fill="#38BDF8"/>
+  <text x="48" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#C9D1D9">Live edit &amp; 1-click HTML copy</text>
+  <circle cx="37" cy="192" r="2.8" fill="#38BDF8"/>
+  <text x="48" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#C9D1D9">Auto-scaled sponsor logo grid</text>
+
+  <text x="32" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#7D8590">Zero database · Client-side merge</text>
+
+  <!-- Connector 1 -> 2 -->
+  <path d="M297 132 H313 M308 127 L314 132 L308 137" stroke="#484F58" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Card 2: Command Center -->
+  <rect x="320" y="12" width="280" height="240" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="340" y="32" width="112" height="22" rx="6" fill="#0D2F2D"/>
+  <text x="396" y="47" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#2DD4BF">02 · OPERATIONS</text>
+  <text x="340" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#F0F6FC">Command Center</text>
+  <text x="340" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#7D8590">event-command-center/</text>
+  <line x1="340" y1="116" x2="580" y2="116" stroke="#21262D" stroke-width="1.2"/>
+
+  <circle cx="345" cy="140" r="2.8" fill="#2DD4BF"/>
+  <text x="356" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#C9D1D9">Conflict-free room scheduling</text>
+  <circle cx="345" cy="166" r="2.8" fill="#2DD4BF"/>
+  <text x="356" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#C9D1D9">Automated squad task cascades</text>
+  <circle cx="345" cy="192" r="2.8" fill="#2DD4BF"/>
+  <text x="356" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#C9D1D9">Finance ledger, leads &amp; RBAC</text>
+
+  <text x="340" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#7D8590">Organizing committee hub · 7 roles</text>
+
+  <!-- Connector 2 -> 3 -->
+  <path d="M605 132 H621 M616 127 L622 132 L616 137" stroke="#484F58" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Card 3: Jury Scoring -->
+  <rect x="628" y="12" width="280" height="240" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="648" y="32" width="104" height="22" rx="6" fill="#1E1B4B"/>
+  <text x="700" y="47" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#818CF8">03 · EVENT DAY</text>
+  <text x="648" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#F0F6FC">Jury Scoring</text>
+  <text x="648" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#7D8590">jury-scoring-system/</text>
+  <line x1="648" y1="116" x2="888" y2="116" stroke="#21262D" stroke-width="1.2"/>
+
+  <circle cx="653" cy="140" r="2.8" fill="#818CF8"/>
+  <text x="664" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#C9D1D9">No-signup judge scorecards</text>
+  <circle cx="653" cy="166" r="2.8" fill="#818CF8"/>
+  <text x="664" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#C9D1D9">Offline local save + Firebase sync</text>
+  <circle cx="653" cy="192" r="2.8" fill="#818CF8"/>
+  <text x="664" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#C9D1D9">Weighted awards &amp; CSV export</text>
+
+  <text x="648" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#7D8590">Single config file · Static hosting</text>
+</svg>

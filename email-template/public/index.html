@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Email Template Editor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">Email Template Editor</div>
+    <select id="templateSelect" class="template-select"></select>
+    <div class="tabs">
+      <button class="tab active" data-tab="fields">Quick Edit</button>
+      <button class="tab" data-tab="raw">Raw HTML</button>
+    </div>
+    <div class="topbar-actions">
+      <span id="status" class="status"></span>
+      <button id="copyBtn" class="btn primary">Copy HTML</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="panel-fields" class="panel active">
+      <div id="fieldGroups" class="field-groups"></div>
+    </section>
+
+    <section id="panel-raw" class="panel">
+      <textarea id="rawHtml" spellcheck="false"></textarea>
+    </section>
+
+    <section class="preview-pane">
+      <div class="preview-toolbar">
+        <span>Live preview</span>
+        <button id="reloadPreview" class="btn subtle small">Reload</button>
+      </div>
+      <iframe id="previewFrame" title="Email preview"></iframe>
+    </section>
+  </main>
+
+  <script src="/shared/fields.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

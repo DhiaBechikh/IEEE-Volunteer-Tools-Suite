@@ -1,0 +1,10 @@
+<!-- Placeholder for Judge 1 Photo -->
+<!-- Replace this file with actual judge photo (300x300px recommended) -->
+<svg width="300" height="300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="300" fill="#e2e8f0"/>
+  <circle cx="150" cy="120" r="50" fill="#cbd5e0"/>
+  <path d="M 150 180 Q 120 200 100 250 L 200 250 Q 180 200 150 180" fill="#cbd5e0"/>
+  <text x="150" y="280" font-family="Arial" font-size="16" fill="#718096" text-anchor="middle">
+    Judge 1 Photo
+  </text>
+</svg>

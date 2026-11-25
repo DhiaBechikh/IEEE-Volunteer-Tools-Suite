@@ -1,0 +1,72 @@
+name: CI Verification
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  jury-scoring-system:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: jury-scoring-system
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax check static server & config
+        run: |
+          node -c serve.js
+          node -c event-config.js
+          node -c script.js
+      - name: Run Jury Scoring unit tests
+        run: npm test
+
+  email-template:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: email-template
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: email-template/package-lock.json
+      - run: npm ci
+      - name: Syntax check server and libraries
+        run: |
+          node -c server.js
+          node -c lib/fields.js
+          node -c lib/sponsors.js
+          node -c lib/headerBg.js
+          node -c lib/uploads.js
+
+  command-center:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install and check Command Center API syntax
+        working-directory: event-command-center
+        run: |
+          npm ci
+          node -c src/server.js
+          node -c src/app.js
+          node -c db/migrate.js
+      - name: Install and build Command Center Next.js frontend
+        working-directory: event-command-center/frontend
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:4000/api
+          NEXT_PUBLIC_EVENT_START_DATE: 2026-11-20
+          NEXT_PUBLIC_DEFAULT_CURRENCY: USD
+        run: |
+          npm ci
+          npm run build

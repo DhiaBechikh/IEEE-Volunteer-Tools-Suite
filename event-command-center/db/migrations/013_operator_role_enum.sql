@@ -1,0 +1,11 @@
+-- ============================================================================
+-- MIGRATION 013: OPERATOR role — enum value only
+-- Full operational access across every module, except user management and
+-- the Access Matrix itself (both stay SUPER_ADMIN-only).
+--
+-- Must be run and COMMITTED on its own — Postgres won't let a freshly added
+-- enum value be referenced (e.g. in an INSERT) within the same transaction
+-- that created it. Run 014_operator_role_seed.sql afterward, as a separate
+-- statement/connection.
+-- ============================================================================
+ALTER TYPE user_role ADD VALUE IF NOT EXISTS 'OPERATOR';
