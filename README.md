@@ -39,7 +39,7 @@ Three decoupled, self-hostable tools for running conferences, hackathons, and te
 
 Across **two years of volunteering as Webmaster at the IEEE Vehicular Technology Society (VTS) Tunisia Chapter**, I lived through the recurring operational chaos behind the scenes that challenges almost every IEEE student branch, technical society chapter, and volunteer organizing team:
 
-- **Fragmented, Costly SaaS Subscriptions**: Juggling separate paid platforms for scheduling, hackathon judging, email outreach, and attendee management — watching tight student branch budgets disappear into recurring monthly fees for tools that still do not talk to each other.
+- **Fragmented, Costly SaaS Subscriptions**: Juggling separate paid platforms for scheduling, hackathon judging, email outreach, and attendee management — watching tight budgets disappear into recurring monthly fees for tools that still do not talk to each other.
 - **The "Spotty Venue Wi-Fi" Nightmare**: We have all experienced that moment — hundreds of attendees pack the venue, connect their devices at once, and cloud-only judging sheets or schedules freeze right in the middle of final pitches.
 - **Overcomplicated, Clunky Tools**: Dedicated volunteers and track chairs spending hours fighting spreadsheets and confusing dashboards instead of welcoming speakers, helping participants, and actually enjoying the event they worked months to build.
 
