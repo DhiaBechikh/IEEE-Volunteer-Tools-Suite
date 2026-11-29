@@ -57,7 +57,7 @@ jobs:
       - name: Install and check Command Center API syntax
         working-directory: event-command-center
         run: |
-          npm ci
+          npm install
           node -c src/server.js
           node -c src/app.js
           node -c db/migrate.js
